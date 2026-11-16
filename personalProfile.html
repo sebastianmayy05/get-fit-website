@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clemente Center - My Profile</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f6fa;
+        color: #222;
+    }
+
+    header {
+        background: white;
+        padding: 20px 7%;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    header h2 {
+        margin: 0;
+        color: #222;
+    }
+
+    nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    h1, h2 {
+        text-align: center;
+    }
+
+    .welcome {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .profile-info {
+        background: #f4f6fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    .profile-info p {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+        gap: 15px;
+    }
+
+    .profile-info p:last-child {
+        border-bottom: none;
+    }
+
+    label {
+        display: block;
+        margin-top: 18px;
+        margin-bottom: 7px;
+        font-weight: bold;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 13px;
+        background: #1d3557;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #294b78;
+    }
+
+    button:disabled {
+        background: #888;
+        cursor: not-allowed;
+    }
+
+    #responseMessage, #profileMessage {
+        text-align: center;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+    /* Workout history styling */
+    #historyToggle {
+        display: inline-block;
+        margin-top: 12px;
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    #historyToggle:hover {
+        text-decoration: underline;
+    }
+
+    #workoutHistory {
+        display: none;
+        margin-top: 15px;
+        padding: 15px;
+        background: #f4f6fa;
+        border-radius: 8px;
+    }
+
+    .history-item {
+        padding: 12px;
+        margin-bottom: 10px;
+        background: white;
+        border-radius: 6px;
+        border: 1px solid #e5e7eb;
+    }
+
+    .history-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .history-item p {
+        margin: 6px 0;
+    }
+
+    @media (max-width: 550px) {
+        .container {
+            margin: 20px 12px;
+            padding: 20px;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            margin-left: 10px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Clemente Center</h2>
+
+    <nav>
+        <a href="homePage.html">Home</a>
+        <a href="profileCreatorPage.html">Create Account</a>
+        <a href="#" onclick="logout()">Log Out</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>My Profile</h1>
+
+    <p class="welcome">
+        Welcome, <span id="usernameDisplay"></span>!
+    </p>
+
+    <div class="profile-info">
+
+        <h2>My Fitness Information</h2>
+
+        <p>
+            <strong>Starting Weight:</strong>
+            <span id="startWeight">Loading...</span>
+        </p>
+
+        <p>
+            <strong>Current Weight:</strong>
+            <span id="currentWeight">Loading...</span>
+        </p>
+
+        <p>
+            <strong>Goal Weight:</strong>
+            <span id="goalWeight">Loading...</span>
+        </p>
+
+        <p>
+            <strong>Height:</strong>
+            <span id="currentHeight">Loading...</span>
+        </p>
+
+        <p>
+            <strong>Start Date:</strong>
+            <span id="startDate">Loading...</span>
+        </p>
+
+        <p>
+            <strong>Goal Finish Date:</strong>
+            <span id="finishDate">Loading...</span>
+        </p>
+
+        <p id="profileMessage"></p>
+
+    </div>
+
+    <h2>Record a Workout</h2>
+
+    <form id="workoutForm">
+
+        <label for="equipment">Equipment</label>
+
+        <select id="equipment" required>
+            <option value="">Select equipment</option>
+            <option value="Dumbbells">Dumbbells</option>
+            <option value="Barbell">Barbell</option>
+            <option value="Machine">Machine</option>
+            <option value="Treadmill">Treadmill</option>
+            <option value="Bodyweight">Bodyweight</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="weight">Weight</label>
+
+        <input
+            type="number"
+            id="weight"
+            placeholder="Enter weight"
+            min="0"
+            step="any"
+            required
+        >
+
+        <label for="reps">Repetitions</label>
+
+        <input
+            type="number"
+            id="reps"
+            placeholder="Enter repetitions"
+            min="1"
+            step="1"
+            required
+        >
+
+        <button type="submit" id="submitButton">
+            Save Workout
+        </button>
+
+    </form>
+
+    <p id="responseMessage"></p>
+
+    <!-- Workout history link -->
+    <a href="#" id="historyToggle">View Workout History</a>
+
+    <!-- Expandable workout history -->
+    <div id="workoutHistory">
+        <h3>Workout History</h3>
+        <div id="historyList">
+            <p>Loading workout history...</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    // API endpoint
+    const API_BASE_URL =
+        "https://bh9hva6q9e.execute-api.us-east-2.amazonaws.com";
+
+    // Get username saved during login
+    const username = sessionStorage.getItem("username");
+
+    // Make sure a user is signed in
+    if (!username) {
+        window.location.href = "userLogin.html";
+    } else {
+        document.getElementById("usernameDisplay").innerText = username;
+    }
+
+    // Log out
+    function logout() {
+        sessionStorage.removeItem("username");
+        sessionStorage.removeItem("profile");
+
+        window.location.href = "userLogin.html";
+    }
+
+    // Load the user's profile information
+    async function loadProfile() {
+
+        const profileMessage =
+            document.getElementById("profileMessage");
+
+        try {
+
+            const response = await fetch(
+                API_BASE_URL + "/account/" + encodeURIComponent(username),
+                {
+                    method: "GET"
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Unable to retrieve profile."
+                );
+            }
+
+            // Save profile information for other pages
+            sessionStorage.setItem(
+                "profile",
+                JSON.stringify(result)
+            );
+
+            // Display profile information
+            document.getElementById("startWeight").textContent =
+                result.plan.startWeight + " lbs";
+
+            document.getElementById("currentWeight").textContent =
+                result.data.currentWeight + " lbs";
+
+            document.getElementById("goalWeight").textContent =
+                result.plan.goalWeight + " lbs";
+
+            document.getElementById("currentHeight").textContent =
+                result.data.currentHeight + " inches";
+
+            document.getElementById("startDate").textContent =
+                result.plan.startDate;
+
+            document.getElementById("finishDate").textContent =
+                result.plan.finishDate;
+
+        } catch (error) {
+
+            console.error("Profile error:", error);
+
+            profileMessage.textContent =
+                "Unable to load profile: " + error.message;
+
+        }
+    }
+
+    // Load profile when page opens
+    if (username) {
+        loadProfile();
+    }
+
+    // Display saved workouts from logHistory
+    function displayWorkoutHistory() {
+
+        const historyList =
+            document.getElementById("historyList");
+
+        const profileText =
+            sessionStorage.getItem("profile");
+
+        if (!profileText) {
+            historyList.textContent =
+                "Workout history is not available.";
+            return;
+        }
+
+        let profile;
+
+        try {
+            profile = JSON.parse(profileText);
+        } catch (error) {
+            historyList.textContent =
+                "Unable to read workout history.";
+            return;
+        }
+
+        const workouts = Array.isArray(profile.logHistory)
+            ? profile.logHistory
+            : [];
+
+        historyList.innerHTML = "";
+
+        if (workouts.length === 0) {
+            historyList.textContent =
+                "No workouts recorded yet.";
+            return;
+        }
+
+        // Show newest workouts first
+        workouts.slice().reverse().forEach(function(workout) {
+
+            const item = document.createElement("div");
+            item.className = "history-item";
+
+            const equipmentLine = document.createElement("strong");
+            equipmentLine.textContent =
+                workout.equipment || "Workout";
+
+            const weightLine = document.createElement("p");
+            weightLine.textContent =
+                "Weight: " + workout.weight;
+
+            const repsLine = document.createElement("p");
+            repsLine.textContent =
+                "Repetitions: " + workout.reps;
+
+            const dateLine = document.createElement("small");
+            dateLine.textContent = workout.timestamp
+                ? new Date(workout.timestamp * 1000).toLocaleString()
+                : "Date unavailable";
+
+            item.appendChild(equipmentLine);
+            item.appendChild(weightLine);
+            item.appendChild(repsLine);
+            item.appendChild(dateLine);
+
+            historyList.appendChild(item);
+        });
+    }
+
+    // Expand or collapse workout history
+    document.getElementById("historyToggle").addEventListener(
+        "click",
+        function(event) {
+
+            event.preventDefault();
+
+            const historySection =
+                document.getElementById("workoutHistory");
+
+            const isHidden =
+                window.getComputedStyle(historySection).display === "none";
+
+            historySection.style.display =
+                isHidden ? "block" : "none";
+
+            this.textContent = isHidden
+                ? "Hide Workout History"
+                : "View Workout History";
+
+            if (isHidden) {
+                displayWorkoutHistory();
+            }
+        }
+    );
+
+    // Submit workout to AWS Lambda
+    document.getElementById("workoutForm").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const equipment =
+                document.getElementById("equipment").value;
+
+            const weight =
+                Number(document.getElementById("weight").value);
+
+            const reps =
+                Number(document.getElementById("reps").value);
+
+            const responseMessage =
+                document.getElementById("responseMessage");
+
+            const submitButton =
+                document.getElementById("submitButton");
+
+            if (
+                !equipment ||
+                !Number.isFinite(weight) ||
+                weight < 0 ||
+                !Number.isInteger(reps) ||
+                reps < 1
+            ) {
+                responseMessage.innerText =
+                    "Please enter valid workout information.";
+
+                return;
+            }
+
+            // Exact request body expected by your Workout Lambda
+            const requestBody = {
+                username: username,
+                workout: {
+                    equipment: equipment,
+                    weight: Number(weight),
+                    reps: Number(reps)
+                }
+            };
+
+            // Preserve float format for Python
+            const requestJSON = JSON.stringify(requestBody).replace(
+                /("weight":\s*)(-?\d+)(?=[,}])/,
+                "$1$2.0"
+            );
+
+            submitButton.disabled = true;
+            responseMessage.innerText = "Saving workout...";
+
+            try {
+
+                const response = await fetch(
+                    API_BASE_URL + "/workout",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: requestJSON
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "Unable to save workout."
+                    );
+                }
+
+                responseMessage.innerText =
+                    "Workout successfully saved!";
+
+                document.getElementById("workoutForm").reset();
+
+                // Reload profile to retrieve updated logHistory
+                await loadProfile();
+
+                // Refresh history if it is currently open
+                if (
+                    window.getComputedStyle(
+                        document.getElementById("workoutHistory")
+                    ).display !== "none"
+                ) {
+                    displayWorkoutHistory();
+                }
+
+            } catch (error) {
+
+                console.error("Workout error:", error);
+
+                responseMessage.innerText =
+                    "Error connecting to server: " + error.message;
+
+            } finally {
+
+                submitButton.disabled = false;
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
