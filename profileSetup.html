@@ -161,32 +161,20 @@ document.getElementById("profileForm").addEventListener("submit", async function
         return;
     }
 
-    // Request body matching your Lambda schema
+    // Request body matching the UPDATED Lambda schema
     const requestBody = {
-        username: username,
-        newData: {
-            plan: {
-                startDate: startDate,
-                goalWeight: goalWeight,
-                startWeight: startWeight,
-                finishDate: finishDate
-            },
-            data: {
-                currentWeight: startWeight,
-                currentHeight: currentHeight
-            }
-        }
+        username: username
     };
 
     saveButton.disabled = true;
-    responseText.innerText = "Saving your profile...";
+    responseText.innerText = "Creating your account...";
 
     try {
 
         const response = await fetch(
             "https://bh9hva6q9e.execute-api.us-east-2.amazonaws.com/account",
             {
-                method: "PATCH",
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -198,15 +186,24 @@ document.getElementById("profileForm").addEventListener("submit", async function
 
         if (response.ok) {
 
+            // Store profile information temporarily for the next step
+            sessionStorage.setItem("profileSetup", JSON.stringify({
+                startDate: startDate,
+                startWeight: startWeight,
+                goalWeight: goalWeight,
+                finishDate: finishDate,
+                currentHeight: currentHeight
+            }));
+
             responseText.innerText =
-                "Profile saved! Loading your profile...";
+                "Account created! Loading your profile...";
 
             window.location.href = "personalProfile.html";
 
         } else {
 
             responseText.innerText =
-                result.message || "Unable to save profile.";
+                result.message || "Unable to create your account.";
 
         }
 
