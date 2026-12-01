@@ -162,6 +162,19 @@
         margin-bottom: 0;
     }
 
+    .history-item .delete-button {
+        width: auto;
+        margin-top: 12px;
+        margin-left: 25px;
+        padding: 10px 12px;
+        background: #b42318;
+        font-size: 10px;
+    }
+
+    .history-item .delete-button:hover {
+        background: #c63b31;
+    }
+
     .history-item p {
         margin: 6px 0;
     }
@@ -514,7 +527,7 @@ async function displayWorkoutHistory() {
 
         }
 
-        // Get workout records from the database
+        // get workout records from the database
         const workouts = Array.isArray(profile.logs?.workout) ? profile.logs.workout : [];
         historyList.innerHTML = "";
 
@@ -525,25 +538,38 @@ async function displayWorkoutHistory() {
 
         }
 
-        // Show newest workouts first
-        workouts.slice().reverse().forEach(function(workout) {
+        // show newest workouts first while preserving each entry's original array index.
+        workouts.map(function(workout, index) {return { workout: workout, index: index };}).reverse().forEach(function(record) {
 
+            const workout = record.workout;
             const item = document.createElement("div");
             item.className = "history-item";
+
             const equipmentLine = document.createElement("strong");
             equipmentLine.textContent = workout.equipment || "Workout";
             const weightLine = document.createElement("p");
             weightLine.textContent = "Weight: " + workout.weight;
             const repsLine = document.createElement("p");
             repsLine.textContent = "Repetitions: " + workout.reps;
-
             const dateLine = document.createElement("small");
             dateLine.textContent = workout.timestamp ? new Date(workout.timestamp * 1000).toLocaleString() : "Date unavailable";
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-button";
+            deleteButton.textContent = "Remove Workout";
+
+            deleteButton.addEventListener("click", function() {
+
+                removeHistoryEntry("workout", workout, record.index);
+
+            });
 
             item.appendChild(equipmentLine);
             item.appendChild(weightLine);
             item.appendChild(repsLine);
             item.appendChild(dateLine);
+            item.appendChild(deleteButton);
             historyList.appendChild(item);
 
         });
@@ -595,11 +621,13 @@ async function displayDietaryHistory() {
 
         }
 
-        // Show newest entries first.
-        entries.slice().reverse().forEach(function(entry) {
+        // show newest entries first while preserving original array index.
+        entries.map(function(entry, index) { return { entry: entry, index: index };}).reverse().forEach(function(record) {
 
+            const entry = record.entry;
             const item = document.createElement("div");
             item.className = "history-item";
+
             const mealLine = document.createElement("strong");
             mealLine.textContent = entry.name || "Dietary entry";
             const proteinLine = document.createElement("p");
@@ -608,12 +636,23 @@ async function displayDietaryHistory() {
             caloriesLine.textContent = "Calories: " + entry.calories;
             const dateLine = document.createElement("small");
             dateLine.textContent = entry.timestamp ? new Date(entry.timestamp * 1000).toLocaleString() : "Date unavailable";
+            
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-button";
+            deleteButton.textContent = "Remove Meal";
+
+            deleteButton.addEventListener("click", function() {
+
+                removeHistoryEntry("dietary", entry, record.index);
+
+            });
 
             item.appendChild(mealLine);
             item.appendChild(proteinLine);
             item.appendChild(caloriesLine);
             item.appendChild(dateLine);
-
+            item.appendChild(deleteButton);
             historyList.appendChild(item);
 
         });
@@ -629,7 +668,69 @@ async function displayDietaryHistory() {
 
 }
 
-// Expand or collapse dietary history.
+// remove a workout or meal from the database.
+
+async function removeHistoryEntry(type, entry, index) {
+
+    const isWorkout = type === "workout";
+    const entryName = isWorkout ? (entry.equipment || "this workout") : (entry.name || "this meal");
+
+    if (!window.confirm("Are you sure you want to remove " + entryName + "?")) {
+
+        return;
+
+    }
+
+    const historyList = document.getElementById(isWorkout ? "historyList" : "dietaryHistoryList");
+    const buttons = historyList.querySelectorAll(".delete-button");
+    buttons.forEach(function(button) { button.disabled = true; });
+
+    try {
+
+        const response = await fetch(API_BASE_URL + "/" + type, {
+
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+
+            body: JSON.stringify({
+                username: username,
+                index: index
+            })
+
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } 
+        catch (parseError) {
+
+        }
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to remove this " + (isWorkout ? "workout." : "meal."));
+        }
+
+        if (isWorkout) {
+            await displayWorkoutHistory();
+        } 
+        else {
+            await displayDietaryHistory();
+        }
+    } 
+
+    catch (error) {
+
+        console.error("History removal error:", error);
+        window.alert("Could not remove this " + (isWorkout ? "workout: " : "meal: ") + error.message);
+        buttons.forEach(function(button) { button.disabled = false; });
+
+    }
+
+}
+
+// expand or collapse dietary history.
 document.getElementById("dietaryHistoryToggle").addEventListener("click",
 
     async function(event) {
