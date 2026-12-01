@@ -1,14 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clemente Center - My Profile</title>
+ <head>
 
-<style>
-    body {
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  
+  <title>
+
+   Clemente Center - My Profile
+
+  </title>
+
+  <style>
+    
+   body {
         margin: 0;
         font-family: Arial, sans-serif;
         background: #f4f6fa;
@@ -82,13 +88,19 @@
         font-weight: bold;
     }
 
-    input, select {
+    input, select, textarea {
         width: 100%;
         padding: 12px;
         box-sizing: border-box;
         border: 1px solid #ccc;
         border-radius: 6px;
         font-size: 16px;
+        font-family: Arial, sans-serif;
+    }
+
+    textarea {
+        min-height: 100px;
+        resize: vertical;
     }
 
     button {
@@ -118,7 +130,6 @@
         font-weight: bold;
     }
 
-    /* Workout history styling */
     #historyToggle {
         display: inline-block;
         margin-top: 12px;
@@ -169,248 +180,349 @@
             margin-left: 10px;
         }
     }
+
+  </style>
+
 </style>
-</head>
 
 <body>
 
-<header>
-    <h2>Clemente Center</h2>
+    <header>
+        <h2>Clemente Center</h2>
 
-    <nav>
-        <a href="homePage.html">Home</a>
-        <a href="profileCreatorPage.html">Create Account</a>
-        <a href="#" onclick="logout()">Log Out</a>
-    </nav>
-</header>
+        <nav>
 
-<div class="container">
+            <a href="homePage.html">Home</a>
+            <a href="profileCreatorPage.html">Create Account</a>
+            <a href="userLogin.html" onclick="logout()">Log Out</a>
 
-    <h1>My Profile</h1>
+        </nav>
 
-    <p class="welcome">
-        Welcome, <span id="usernameDisplay"></span>!
-    </p>
+    </header>
 
-    <div class="profile-info">
+    <div class="container">
 
-        <h2>My Fitness Information</h2>
+        <h1>My Profile</h1>
 
-        <p>
-            <strong>Starting Weight:</strong>
-            <span id="startWeight">Loading...</span>
+        <p class="welcome">
+
+            Welcome,
+            <span id="usernameDisplay"></span>!
+
         </p>
 
-        <p>
-            <strong>Current Weight:</strong>
-            <span id="currentWeight">Loading...</span>
-        </p>
+        <div class="profile-info">
 
-        <p>
-            <strong>Goal Weight:</strong>
-            <span id="goalWeight">Loading...</span>
-        </p>
+            <h2>My Fitness Information</h2>
 
-        <p>
-            <strong>Height:</strong>
-            <span id="currentHeight">Loading...</span>
-        </p>
+            <p>
 
-        <p>
-            <strong>Start Date:</strong>
-            <span id="startDate">Loading...</span>
-        </p>
+                <strong>Starting Weight:</strong>
+                <span id="startWeight">Loading...</span>
 
-        <p>
-            <strong>Goal Finish Date:</strong>
-            <span id="finishDate">Loading...</span>
-        </p>
+            </p>
 
-        <p id="profileMessage"></p>
+            <p>
 
-    </div>
+                <strong>Current Weight:</strong>
+                <span id="currentWeight">Loading...</span>
 
-    <h2>Record a Workout</h2>
+            </p>
 
-    <form id="workoutForm">
+            <p>
 
-        <label for="equipment">Equipment</label>
+                <strong>Goal Weight:</strong>
+                <span id="goalWeight">Loading...</span>
 
-        <select id="equipment" required>
-            <option value="">Select equipment</option>
-            <option value="Dumbbells">Dumbbells</option>
-            <option value="Barbell">Barbell</option>
-            <option value="Machine">Machine</option>
-            <option value="Treadmill">Treadmill</option>
-            <option value="Bodyweight">Bodyweight</option>
-            <option value="Other">Other</option>
-        </select>
+            </p>
 
-        <label for="weight">Weight</label>
+            <p>
 
-        <input
-            type="number"
-            id="weight"
-            placeholder="Enter weight"
-            min="0"
-            step="any"
-            required
-        >
+                <strong>Height:</strong>
+                <span id="currentHeight">Loading...</span>
 
-        <label for="reps">Repetitions</label>
+            </p>
 
-        <input
-            type="number"
-            id="reps"
-            placeholder="Enter repetitions"
-            min="1"
-            step="1"
-            required
-        >
+            <p>
 
-        <button type="submit" id="submitButton">
-            Save Workout
-        </button>
+                <strong>Start Date:</strong>
+                <span id="startDate">Loading...</span>
 
-    </form>
+            </p>
 
-    <p id="responseMessage"></p>
+            <p>
 
-    <!-- Workout history link -->
-    <a href="#" id="historyToggle">View Workout History</a>
+                <strong>Goal Finish Date:</strong>
+                <span id="finishDate">Loading...</span>
 
-    <!-- Expandable workout history -->
-    <div id="workoutHistory">
-        <h3>Workout History</h3>
-        <div id="historyList">
-            <p>Loading workout history...</p>
+            </p>
+
+            <p id="profileMessage"></p>
+
         </div>
-    </div>
 
-</div>
+        <!--workout section-->
+        <h2>Record a Workout</h2>
+
+        <form id="workoutForm">
+
+            <label for="equipment">Equipment</label>
+
+            <input
+                id="equipment"
+                maxlength="100"
+                placeholder="Enter equipment used"
+                required=""
+                type="text"
+            />
+
+            <label for="weight">Weight</label>
+
+            <input
+                id="weight"
+                min="0"
+                placeholder="Enter weight"
+                required=""
+                step="any"
+                type="number"
+            />
+
+            <label for="reps">Repetitions</label>
+
+            <input
+                id="reps"
+                min="1"
+                placeholder="Enter repetitions"
+                required=""
+                step="1"
+                type="number"
+            />
+
+            <button id="submitButton" type="submit">
+
+                Save Workout
+
+            </button>
+
+        </form>
+
+        <p id="responseMessage"></p>
+
+        <a href="#" id="historyToggle">
+
+            View Workout History
+
+        </a>
+
+        <div id="workoutHistory">
+
+            <h3>Workout History</h3>
+
+            <div id="historyList">
+
+                <p>Click to load workout history.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Dietary Section -->
+        <h2>Record Dietary Input</h2>
+
+        <form id="dietaryForm">
+
+            <label for="dietaryName">Food / Meal Name</label>
+
+            <input
+                id="dietaryName"
+                maxlength="150"
+                placeholder="Enter the food or meal name"
+                required=""
+                type="text"
+            />
+
+            <label for="dietaryProtein">Protein (grams)</label>
+
+            <input
+                id="dietaryProtein"
+                min="0"
+                placeholder="Enter protein in grams"
+                required=""
+                step="any"
+                type="number"
+            />
+
+            <label for="dietaryCalories">Calories</label>
+
+            <input
+                id="dietaryCalories"
+                min="0"
+                placeholder="Enter calories"
+                required=""
+                step="1"
+                type="number"
+            />
+
+            <button id="dietarySubmitButton" type="submit">
+
+                Save Dietary Input
+
+            </button>
+
+        </form>
+
+        <p id="dietaryResponseMessage"></p>
+
+        <a href="#" id="dietaryHistoryToggle">
+
+            View Dietary History
+
+        </a>
+
+        <div id="dietaryHistory" style="display: none; margin-top: 15px; padding: 15px; background: #f4f6fa; border-radius: 8px;">
+
+            <h3>Dietary History</h3>
+
+            <div id="dietaryHistoryList">
+
+                <p>Click to load dietary history.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+</body>
 
 <script>
+   // API endpoint 
 
-    // API endpoint
-    const API_BASE_URL =
-        "https://bh9hva6q9e.execute-api.us-east-2.amazonaws.com";
+   const API_BASE_URL = "https://bh9hva6q9e.execute-api.us-east-2.amazonaws.com";
 
-    // Get username saved during login
-    const username = sessionStorage.getItem("username");
+// Get username saved during login
 
-    // Make sure a user is signed in
-    if (!username) {
-        window.location.href = "userLogin.html";
-    } else {
-        document.getElementById("usernameDisplay").innerText = username;
+const username = sessionStorage.getItem("username");
+
+// Make sure a user is signed in
+
+if (!username) {
+
+    window.location.href = "userLogin.html";
+
+} 
+
+else {
+
+    document.getElementById("usernameDisplay").innerText = username;
+
+}
+
+
+// Log out
+function logout() {
+
+    sessionStorage.removeItem("username");
+
+    window.location.href = "userLogin.html";
+
+}
+
+
+// Convert Unix timestamps into readable dates
+function formatDate(timestamp) {
+
+    if (!timestamp) {
+        return "Not available";
     }
 
-    // Log out
-    function logout() {
-        sessionStorage.removeItem("username");
-        sessionStorage.removeItem("profile");
+    return new Date(timestamp * 1000).toLocaleDateString();
 
-        window.location.href = "userLogin.html";
+}
+
+
+// Retrieve profile information directly from the database
+async function loadProfile() {
+
+    const profileMessage =
+        document.getElementById("profileMessage");
+
+    try {
+
+        const response = await fetch(API_BASE_URL + "/account/" + encodeURIComponent(username),
+           
+        {
+                method: "GET"
+        }
+
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(result.message || "Unable to retrieve profile.");
+
+        }
+
+        // Display profile information
+
+        document.getElementById("startWeight").textContent = result.plan.startWeight + " lbs";
+        document.getElementById("currentWeight").textContent = result.data.currentWeight + " lbs";
+        document.getElementById("goalWeight").textContent = result.plan.goalWeight + " lbs";
+        document.getElementById("currentHeight").textContent = result.data.currentHeight + " inches";
+        document.getElementById("startDate").textContent = formatDate(result.plan.startDate);
+        document.getElementById("finishDate").textContent = formatDate(result.plan.finishDate);
+
+        profileMessage.textContent = "";
+
+    } 
+    
+    catch (error) {
+
+        console.error("Profile error:", error);
+
+        profileMessage.textContent = "Unable to load profile: " + error.message;
+
     }
 
-    // Load the user's profile information
-    async function loadProfile() {
+}
 
-        const profileMessage =
-            document.getElementById("profileMessage");
+// retrieve workout history from the database
 
-        try {
+async function displayWorkoutHistory() {
 
-            const response = await fetch(
-                API_BASE_URL + "/account/" + encodeURIComponent(username),
-                {
-                    method: "GET"
-                }
-            );
+    const historyList = document.getElementById("historyList");
+    historyList.innerHTML = "<p>Loading workout history...</p>";
 
-            const result = await response.json();
+    try {
 
-            if (!response.ok) {
-                throw new Error(
-                    result.message || "Unable to retrieve profile."
-                );
+        // Get the latest account information from AWS
+        const response = await fetch(API_BASE_URL + "/account/" + encodeURIComponent(username),
+        
+            {   
+                method: "GET"
             }
+        
+        );
 
-            // Save profile information for other pages
-            sessionStorage.setItem(
-                "profile",
-                JSON.stringify(result)
-            );
+        const profile = await response.json();
 
-            // Display profile information
-            document.getElementById("startWeight").textContent =
-                result.plan.startWeight + " lbs";
-
-            document.getElementById("currentWeight").textContent =
-                result.data.currentWeight + " lbs";
-
-            document.getElementById("goalWeight").textContent =
-                result.plan.goalWeight + " lbs";
-
-            document.getElementById("currentHeight").textContent =
-                result.data.currentHeight + " inches";
-
-            document.getElementById("startDate").textContent =
-                result.plan.startDate;
-
-            document.getElementById("finishDate").textContent =
-                result.plan.finishDate;
-
-        } catch (error) {
-
-            console.error("Profile error:", error);
-
-            profileMessage.textContent =
-                "Unable to load profile: " + error.message;
+        if (!response.ok) {
+           
+            throw new Error(profile.message || "Unable to retrieve workout history.");
 
         }
-    }
 
-    // Load profile when page opens
-    if (username) {
-        loadProfile();
-    }
-
-    // Display saved workouts from logHistory
-    function displayWorkoutHistory() {
-
-        const historyList =
-            document.getElementById("historyList");
-
-        const profileText =
-            sessionStorage.getItem("profile");
-
-        if (!profileText) {
-            historyList.textContent =
-                "Workout history is not available.";
-            return;
-        }
-
-        let profile;
-
-        try {
-            profile = JSON.parse(profileText);
-        } catch (error) {
-            historyList.textContent =
-                "Unable to read workout history.";
-            return;
-        }
-
-        const workouts = Array.isArray(profile.logHistory)
-            ? profile.logHistory
-            : [];
-
+        // Get workout records from the database
+        const workouts = Array.isArray(profile.logs?.workout) ? profile.logs.workout : [];
         historyList.innerHTML = "";
 
         if (workouts.length === 0) {
-            historyList.textContent =
-                "No workouts recorded yet.";
+
+            historyList.textContent = "No workouts recorded yet.";
             return;
+
         }
 
         // Show newest workouts first
@@ -418,168 +530,357 @@
 
             const item = document.createElement("div");
             item.className = "history-item";
-
             const equipmentLine = document.createElement("strong");
-            equipmentLine.textContent =
-                workout.equipment || "Workout";
-
+            equipmentLine.textContent = workout.equipment || "Workout";
             const weightLine = document.createElement("p");
-            weightLine.textContent =
-                "Weight: " + workout.weight;
-
+            weightLine.textContent = "Weight: " + workout.weight;
             const repsLine = document.createElement("p");
-            repsLine.textContent =
-                "Repetitions: " + workout.reps;
+            repsLine.textContent = "Repetitions: " + workout.reps;
 
             const dateLine = document.createElement("small");
-            dateLine.textContent = workout.timestamp
-                ? new Date(workout.timestamp * 1000).toLocaleString()
-                : "Date unavailable";
+            dateLine.textContent = workout.timestamp ? new Date(workout.timestamp * 1000).toLocaleString() : "Date unavailable";
 
             item.appendChild(equipmentLine);
             item.appendChild(weightLine);
             item.appendChild(repsLine);
             item.appendChild(dateLine);
-
             historyList.appendChild(item);
+
         });
+
+    } 
+    
+    catch (error) {
+
+        console.error("Workout history error:", error);
+        historyList.textContent = "Unable to load workout history: " + error.message;
+
     }
 
-    // Expand or collapse workout history
-    document.getElementById("historyToggle").addEventListener(
-        "click",
-        function(event) {
+}
 
-            event.preventDefault();
+// Retrieve dietary history directly from the database
+async function displayDietaryHistory() {
 
-            const historySection =
-                document.getElementById("workoutHistory");
+    const historyList = document.getElementById("dietaryHistoryList");
+    historyList.innerHTML = "<p>Loading dietary history...</p>";
 
-            const isHidden =
-                window.getComputedStyle(historySection).display === "none";
-
-            historySection.style.display =
-                isHidden ? "block" : "none";
-
-            this.textContent = isHidden
-                ? "Hide Workout History"
-                : "View Workout History";
-
-            if (isHidden) {
-                displayWorkoutHistory();
+    try {
+        const response = await fetch(API_BASE_URL + "/account/" + encodeURIComponent(username),
+            
+            {
+                method: "GET"
+          
             }
+
+        );
+
+        const profile = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(profile.message || "Unable to retrieve dietary history.");
+        
         }
-    );
 
-    // Submit workout to AWS Lambda
-    document.getElementById("workoutForm").addEventListener(
-        "submit",
-        async function(event) {
+        // expects dietary entry
+        const entries = Array.isArray(profile.logs?.dietary) ? profile.logs.dietary : [];
 
-            event.preventDefault();
+        historyList.innerHTML = "";
 
-            const equipment =
-                document.getElementById("equipment").value;
+        if (entries.length === 0) {
+          
+            historyList.textContent = "No dietary entries recorded yet.";
+            return;
 
-            const weight =
-                Number(document.getElementById("weight").value);
+        }
 
-            const reps =
-                Number(document.getElementById("reps").value);
+        // Show newest entries first.
+        entries.slice().reverse().forEach(function(entry) {
 
-            const responseMessage =
-                document.getElementById("responseMessage");
+            const item = document.createElement("div");
+            item.className = "history-item";
+            const mealLine = document.createElement("strong");
+            mealLine.textContent = entry.name || "Dietary entry";
+            const proteinLine = document.createElement("p");
+            proteinLine.textContent = "Protein: " + entry.protein + " g";
+            const caloriesLine = document.createElement("p");
+            caloriesLine.textContent = "Calories: " + entry.calories;
+            const dateLine = document.createElement("small");
+            dateLine.textContent = entry.timestamp ? new Date(entry.timestamp * 1000).toLocaleString() : "Date unavailable";
 
-            const submitButton =
-                document.getElementById("submitButton");
+            item.appendChild(mealLine);
+            item.appendChild(proteinLine);
+            item.appendChild(caloriesLine);
+            item.appendChild(dateLine);
 
-            if (
-                !equipment ||
-                !Number.isFinite(weight) ||
-                weight < 0 ||
-                !Number.isInteger(reps) ||
-                reps < 1
-            ) {
-                responseMessage.innerText =
-                    "Please enter valid workout information.";
+            historyList.appendChild(item);
 
-                return;
+        });
+
+    } 
+    
+    catch (error) {
+
+        console.error("Dietary history error:", error);
+        historyList.textContent = "Unable to load dietary history: " + error.message;
+
+    }
+
+}
+
+// Expand or collapse dietary history.
+document.getElementById("dietaryHistoryToggle").addEventListener("click",
+
+    async function(event) {
+
+        event.preventDefault();
+        const historySection = document.getElementById("dietaryHistory");
+        const isHidden = window.getComputedStyle(historySection).display === "none";
+        historySection.style.display = isHidden ? "block" : "none";
+        this.textContent = isHidden ? "Hide Dietary History" : "View Dietary History";
+
+        if (isHidden) {
+
+            await displayDietaryHistory();
+
+        }
+    }
+);
+
+// Submit dietary input to the API.
+document.getElementById("dietaryForm").addEventListener("submit",
+
+    async function(event) {
+
+        event.preventDefault();
+        const name = document.getElementById("dietaryName").value.trim();
+        const protein = Number(document.getElementById("dietaryProtein").value);
+        const caloriesValue = document.getElementById("dietaryCalories").value;
+        const calories = Number(caloriesValue);
+        const responseMessage = document.getElementById("dietaryResponseMessage");
+        const submitButton = document.getElementById("dietarySubmitButton");
+
+        if (
+
+            !name || caloriesValue === "" || !Number.isFinite(protein) || protein < 0 || !Number.isFinite(calories) || !Number.isInteger(calories) || calories < 0
+
+        ) 
+        
+        {
+        
+            responseMessage.textContent = "Please enter a name, valid protein amount, and whole-number calories.";
+            return;
+        
+        }
+
+        // create diet entry to match request schema.
+        const requestBody = {
+            
+            username: username,
+
+            dietaryEntry: {
+            
+                name: name,
+                protein: protein,
+                calories: calories
+            
             }
+        
+        };
 
-            // Exact request body expected by your Workout Lambda
-            const requestBody = {
-                username: username,
-                workout: {
-                    equipment: equipment,
-                    weight: Number(weight),
-                    reps: Number(reps)
+        // lambda expects protein to be a float.
+
+        const requestJSON = JSON.stringify(requestBody).replace(
+            /("protein":\s*)(-?\d+)(?=[,}])/,
+            "$1$2.0"
+        );
+
+        submitButton.disabled = true;
+        responseMessage.textContent = "Saving dietary input...";
+
+        try {
+            const response = await fetch(
+                API_BASE_URL + "/dietary",
+
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: requestJSON
                 }
-            };
 
-            // Preserve float format for Python
-            const requestJSON = JSON.stringify(requestBody).replace(
-                /("weight":\s*)(-?\d+)(?=[,}])/,
-                "$1$2.0"
             );
 
-            submitButton.disabled = true;
-            responseMessage.innerText = "Saving workout...";
+            const result = await response.json();
 
-            try {
+            if (!response.ok) {
 
-                const response = await fetch(
-                    API_BASE_URL + "/workout",
-                    {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: requestJSON
-                    }
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(
-                        result.message || "Unable to save workout."
-                    );
-                }
-
-                responseMessage.innerText =
-                    "Workout successfully saved!";
-
-                document.getElementById("workoutForm").reset();
-
-                // Reload profile to retrieve updated logHistory
-                await loadProfile();
-
-                // Refresh history if it is currently open
-                if (
-                    window.getComputedStyle(
-                        document.getElementById("workoutHistory")
-                    ).display !== "none"
-                ) {
-                    displayWorkoutHistory();
-                }
-
-            } catch (error) {
-
-                console.error("Workout error:", error);
-
-                responseMessage.innerText =
-                    "Error connecting to server: " + error.message;
-
-            } finally {
-
-                submitButton.disabled = false;
+                throw new Error(result.message || "Unable to save dietary input.");
 
             }
 
+            responseMessage.textContent = "Dietary input successfully saved!";
+            document.getElementById("dietaryForm").reset();
+
+            // Refresh dietary history if it is currently visible.
+            const historySection = document.getElementById("dietaryHistory");
+
+            if (window.getComputedStyle(historySection).display !== "none")
+            {
+            
+                await displayDietaryHistory();
+            
+            }
+
+        } 
+
+        catch (error) {
+            console.error("Dietary input error:", error);
+            responseMessage.textContent = "Error saving dietary input: " + error.message;
+        } 
+        
+        finally {
+            submitButton.disabled = false;
         }
-    );
+
+    }
+
+);
+
+
+// load profile on page opens
+if (username) {
+    loadProfile();
+}
+
+
+// Expand or collapse workout history
+
+document.getElementById("historyToggle").addEventListener("click",
+
+    async function(event) {
+
+        event.preventDefault();
+        const historySection = document.getElementById("workoutHistory");
+        const isHidden = window.getComputedStyle(historySection).display === "none";
+        historySection.style.display = isHidden ? "block" : "none";
+        this.textContent = isHidden ? "Hide Workout History" : "View Workout History";
+
+        // Retrieve fresh workout history every time it is opened
+
+        if (isHidden) {
+            await displayWorkoutHistory();
+        }
+
+    }
+);
+
+
+// Submit workout to AWS Lambda
+
+document.getElementById("workoutForm").addEventListener("submit",
+
+    async function(event) {
+
+        event.preventDefault();
+
+        const equipment = document.getElementById("equipment").value;
+        const weight = Number(document.getElementById("weight").value);
+        const reps = Number(document.getElementById("reps").value);
+        const responseMessage = document.getElementById("responseMessage");
+        const submitButton = document.getElementById("submitButton");
+
+
+        // validate workout information
+        if (!equipment || !Number.isFinite(weight) || weight < 0 || !Number.isInteger(reps) || reps < 1
+        ) 
+        
+        {
+
+            responseMessage.innerText = "Please enter valid workout information.";
+            return;
+
+        }
+
+
+        // Request body expected by Workout Lambda
+        const requestBody = {
+
+            username: username,
+            workout: {
+
+                equipment: equipment,
+                weight: weight,
+                reps: reps
+
+            }
+
+        };
+
+
+        // float format for python lambda
+        const requestJSON = JSON.stringify(requestBody).replace(/("weight":\s*)(-?\d+)(?=[,}])/,"$1$2.0");
+
+        submitButton.disabled = true;
+        responseMessage.innerText = "Saving workout...";
+
+        try {
+
+            // Save workout to database
+            const response = await fetch(API_BASE_URL + "/workout",
+
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: requestJSON
+                }
+
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(result.message || "Unable to save workout.");
+
+            }
+
+
+            responseMessage.innerText = "Workout successfully saved!";
+            document.getElementById("workoutForm").reset();
+
+            // Refresh workout history directly from the database
+            const historySection = document.getElementById("workoutHistory");
+
+            if (window.getComputedStyle(historySection).display !== "none") {
+                await displayWorkoutHistory();
+            }
+
+            // Refresh profile information
+            await loadProfile();
+
+        } 
+        
+        catch (error) {
+
+            console.error("Workout error:", error);
+            responseMessage.innerText = "Error saving workout: " + error.message;
+
+        } 
+        
+        finally {
+
+            submitButton.disabled = false;
+
+        }
+
+    }
+);
 
 </script>
-
 </body>
 </html>
