@@ -88,8 +88,31 @@
 
             </p>
 
+            <div class="goal-progress">
+                <strong>Goal Progress:</strong>
+                <div class="goal-progress-track">
+                    <div class="goal-progress-fill" id="goalProgressFill"></div>
+                </div>
+                <div class="goal-progress-label" id="goalProgressLabel"></div>
+            </div>
+
             <p id="profileMessage"></p>
 
+        </div>
+
+        <!-- Update current weight / height -->
+        <div class="profile-update">
+            <div class="update-row">
+                <button type="button" id="updateWeightButton">Update Weight</button>
+                <input id="newWeight" type="number" min="0" step="any" placeholder="New weight (lbs)" />
+            </div>
+
+            <div class="update-row">
+                <button type="button" id="updateHeightButton">Update Height</button>
+                <input id="newHeight" type="number" min="0" step="any" placeholder="New height (in)" />
+            </div>
+
+            <p id="updateMessage"></p>
         </div>
 
         <!--workout section-->
@@ -270,6 +293,32 @@ function formatDate(timestamp) {
 }
 
 
+// Update the green goal progress bar (start -> goal, clamped 0% to 100%)
+function updateGoalProgress(startWeight, currentWeight, goalWeight) {
+
+    const fill = document.getElementById("goalProgressFill");
+    const label = document.getElementById("goalProgressLabel");
+
+    let percent;
+
+    if (startWeight === goalWeight) {
+        // No distance to travel: full only if already at the goal
+        percent = currentWeight === goalWeight ? 100 : 0;
+    }
+    else {
+        // Works for both weight loss and weight gain goals
+        percent = ((currentWeight - startWeight) / (goalWeight - startWeight)) * 100;
+    }
+
+    // Behind the start = empty, past the goal = full
+    percent = Math.max(0, Math.min(100, percent));
+
+    fill.style.width = percent + "%";
+    label.textContent = Math.round(percent) + "% of the way to your goal";
+
+}
+
+
 // Retrieve profile information directly from the database
 async function loadProfile() {
 
@@ -303,6 +352,12 @@ async function loadProfile() {
         document.getElementById("startDate").textContent = formatDate(result.plan.startDate);
         document.getElementById("finishDate").textContent = formatDate(result.plan.finishDate);
 
+        updateGoalProgress(
+            Number(result.plan.startWeight),
+            Number(result.data.currentWeight),
+            Number(result.plan.goalWeight)
+        );
+
         profileMessage.textContent = "";
 
     } 
@@ -316,6 +371,92 @@ async function loadProfile() {
     }
 
 }
+
+
+// Update current weight or current height with PATCH /account
+async function updateProfileField(field) {
+
+    const isWeight = field === "currentWeight";
+    const input = document.getElementById(isWeight ? "newWeight" : "newHeight");
+    const message = document.getElementById("updateMessage");
+    const button = document.getElementById(isWeight ? "updateWeightButton" : "updateHeightButton");
+    const value = Number(input.value);
+
+    if (input.value === "" || !Number.isFinite(value) || value <= 0) {
+        message.textContent = "Please enter a valid " + (isWeight ? "weight." : "height.");
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Updating...";
+
+    try {
+
+        // Get the current account so the fields we aren't changing stay the same
+        const getResponse = await fetch(API_BASE_URL + "/account/" + encodeURIComponent(username));
+        const profile = await getResponse.json();
+
+        if (!getResponse.ok) {
+            throw new Error(profile.message || "Unable to retrieve profile.");
+        }
+
+        const requestBody = {
+            username: username,
+            newData: {
+                plan: {
+                    startDate: profile.plan.startDate,
+                    goalWeight: profile.plan.goalWeight,
+                    startWeight: profile.plan.startWeight,
+                    finishDate: profile.plan.finishDate
+                },
+                data: {
+                    currentWeight: isWeight ? value : profile.data.currentWeight,
+                    currentHeight: isWeight ? profile.data.currentHeight : value
+                }
+            }
+        };
+
+        // Lambda expects floats, so force ".0" on whole-number weight/height values
+        const requestJSON = JSON.stringify(requestBody).replace(
+            /("(?:goalWeight|startWeight|currentWeight|currentHeight)":\s*)(-?\d+)(?=[,}])/g,
+            "$1$2.0"
+        );
+
+        const response = await fetch(API_BASE_URL + "/account", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: requestJSON
+        });
+
+        let result = {};
+        try { result = await response.json(); } catch (e) {}
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to update profile.");
+        }
+
+        message.textContent = (isWeight ? "Weight" : "Height") + " updated!";
+        input.value = "";
+        await loadProfile();   // refresh the displayed values
+
+    } catch (error) {
+
+        console.error("Profile update error:", error);
+        message.textContent = "Error: " + error.message;
+
+    } finally {
+        button.disabled = false;
+    }
+}
+
+document.getElementById("updateWeightButton").addEventListener("click", function () {
+    updateProfileField("currentWeight");
+});
+
+document.getElementById("updateHeightButton").addEventListener("click", function () {
+    updateProfileField("currentHeight");
+});
+
 
 // retrieve workout history from the database
 
