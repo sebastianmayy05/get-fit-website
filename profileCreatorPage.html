@@ -9,149 +9,30 @@
 
 <title>Clemente Center - Create Account</title>
 
-<style>
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6fa;
-    color: #222;
-}
-
-/* HEADER */
-
-header {
-    background: #ffffff;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    box-shadow: 0 2px 8px #ddd;
-}
-
-header h2 {
-    margin: 0;
-}
-
-nav {
-    display: flex;
-    gap: 25px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #222;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #3567d6;
-}
-
-/* CREATE ACCOUNT SECTION */
-
-section {
-    background: white;
-    margin: 70px auto;
-    padding: 50px;
-    width: 50%;
-    min-height: 200px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px #ddd;
-    text-align: center;
-}
-
-input {
-    width: 80%;
-    padding: 14px;
-    margin: 15px 0;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 16px;
-    box-sizing: border-box;
-}
-
-button {
-    background: #3567d6;
-    color: white;
-    border: none;
-    padding: 14px 35px;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-button:hover {
-    background: #244da8;
-}
-
-button:disabled {
-    background: #999;
-    cursor: not-allowed;
-}
-
-#response {
-    margin-top: 20px;
-    font-weight: bold;
-}
-
-p a {
-    color: #3567d6;
-    text-decoration: none;
-}
-
-p a:hover {
-    text-decoration: underline;
-}
-
-/* MOBILE */
-
-@media (max-width: 700px) {
-
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        gap: 15px;
-    }
-
-    section {
-        width: 75%;
-        padding: 30px 15px;
-    }
-
-}
-
-</style>
+<link rel="stylesheet" href="styles.css">
 
 </head>
 
 
 <body>
 
-<!-- HEADER -->
+<!-- header -->
 
 <header>
 
     <h2>Clemente Center</h2>
 
     <nav>
-        <a href="index.html">Home</a>
+        <a href="homePage.html">Home</a>
         <a href="userLogin.html">Login</a>
     </nav>
 
 </header>
 
 
-<!-- CREATE ACCOUNT -->
+<!-- create account -->
 
-<section>
+<section class="auth">
 
     <h1>Create Your Account</h1>
 
@@ -178,8 +59,6 @@ p a:hover {
 
 </section>
 
-
-<!-- JAVASCRIPT -->
 
 <script>
 
