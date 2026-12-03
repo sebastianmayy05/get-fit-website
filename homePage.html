@@ -1,129 +1,74 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Website</title>
+<title>Clemente Center</title>
 
-<style>
-
-body {
-
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6fa;
-    color: #222;
-
-}
-
-header {
-
-    background: #ffffff;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    box-shadow: 0 2px 8px #ddd;
-
-}
-
-img {
-
-  max-width: 100%;
-  height: auto;
-  display: block;
-
-}
-
-header h2 {
-
-        margin: 0;
-
-}
-
-nav {
-
-    display: flex;
-    gap: 25px;
-
-}
-
-nav a {
-
-    text-decoration: none;
-    color: #222;
-    font-weight: bold;
-
-}
-
-nav a:hover {
-
-    color: #3567d6;
-
-}
-
-section {
-
-    background: white;
-    margin: 30px auto;
-    padding: 50px;
-    width: 80%;
-    min-height: 180px;
-    border-radius: 12px;
-    scroll-margin-top: 100px;
-
-}
-
-html {
-
-    scroll-behavior: smooth;
-
-}
-
-</style>
-
+<link rel="stylesheet" href="styles.css">
 
 </head>
 
 <body>
 
     <header>
-    
         <h2>Clemente Center</h2>
 
         <nav>
 
             <a href="#about">About</a>
             <a href="#createAccount">Create Account</a>
-            <a href="#projects">Map</a>
-            
+            <a href="#Maps">Map</a>
+            <a href="userLogin.html">Login</a>
         </nav>
 
     </header>
 
-    <section id="about">
+    <div class="banner">
+        <img src="clementeOutside.jpg" alt="Florida Tech campus building">
+    </div>
 
-        <h1>Clemente Gym Website</h1>
-            <p>This website serves as a guide to your fitness goals, navigating the gym, and a motivator to your fitness goals.</p>
+    <section id="about" class="hero">
+
+        <h1>Get FIT Website</h1>
+            <p>
+                The Charles And Ruth Clemente Center now offers a free online 
+                fitness platform for all faculty and students. The site allows
+                users to track their health and fitness information, set personal 
+                goals, and monitor their progress. More than just a tracking tool, 
+                it is designed to inspire motivation, encourage healthy habits, and 
+                help everyone take an active role in their overall health and wellness.
+            </p>
 
     </section>
 
     <section id="createAccount">
 
-        <h1>Create Your Account</h1>
+        <h1>Start your fitness journey here!</h1>
 
-            <p> <a href=profileCreatorPage.html> Click here to create your account</a> </p>
-            <p> <a href=userLogin.html> Or Click here to login</a> </p>
+            <div class="cta-links">
+            <p><a href="profileCreatorPage.html">Create your account</a></p>
+        </div>
 
     </section>
 
     <section id="Maps">
 
-        <h1>Map Around The Gym</h1>
+        <h1 style="text-align: center;">Map Around The Gym</h1>
             <img src = "floorplan.png" alt="floorplan" id="floorplan">
+            <img src = "gymHighlighted.png" alt="highlighted" id="floorplan">
+
+            <ul class="map-legend">
+                <li><span class="swatch" style="background:#FCFCCB"></span>Ellipticals and stair-masters</li>
+                <li><span class="swatch" style="background:#F8D9A0"></span>Free weights, barbells, squat racks</li>
+                <li><span class="swatch" style="background:#C0C0BC"></span>Stairwell</li>
+                <li><span class="swatch" style="background:#C8FBCB"></span>Storage area</li>
+                <li><span class="swatch" style="background:#C8FBF3"></span>Weight machines</li>
+                <li><span class="swatch" style="background:#F5B5B0"></span>Bodyweight area</li>
+                <li><span class="swatch" style="background:#A8B8F8"></span>Men's bathroom</li>
+                <li><span class="swatch" style="background:#DCBBFB"></span>Yoga room</li>
+                <li><span class="swatch" style="background:#F5C2FA"></span>Women's bathroom</li>
+            </ul>
 
     </section>
 
