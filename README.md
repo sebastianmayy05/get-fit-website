@@ -22,6 +22,6 @@ Installation is only required if the user uses the zip file to open the project 
 To open the demo, the user should right-click "homePage.html" and open the site in an integrated browser.
 
 ## Contributions
-Max - front end code and website
+Sebastian - front end code and website
 
 James - README file
