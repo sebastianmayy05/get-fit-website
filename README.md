@@ -1,6 +1,7 @@
 # Get-FIT-website-front-end
 this is the front end code for the get FIT website
-<img width="1598" height="992" alt="image" src="https://github.com/user-attachments/assets/ad07ba63-cec8-4351-a075-641b05a8ac87" />
+<img width="1162" height="806" alt="image of the github page with an arrow pointing at the "code" button" src="https://github.com/user-attachments/assets/e73ff4a3-7255-4777-a694-5e2be3f5fed3" />
+
 
 
 ## Features
