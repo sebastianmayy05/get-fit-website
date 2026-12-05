@@ -5,13 +5,21 @@ this is the front end code for the get FIT website
 <img width="1182" height="812" alt="image" src="https://github.com/user-attachments/assets/20fb80e1-e371-4a73-a5ce-314c5f6a74ba" />
 
 ## Features
-+ capabilities here
+The front end features:
+* a map of the Clemente Center Gym, with color-coding for each area
+* an account username creation feature
+* an input section for personal information such as weight
+* a translator between user-input date-time and epoch time
+* get requests to the back-end to store user information
+* a live update system that allows users to track their goals
+* a live update system that allows users to record workouts and dietary inputs
+* a history system that allows users to view their previous workouts and meals
 
 ## Installation
-The user must click on code and open in github desktop
+Installation is only required if the user uses the zip file to open the project in a different app.
 
 ## Usage
-Same as Installation, there is very little work required of the user.
+To open the demo, the user should right-click "homePage.html" and open the site in an integrated browser.
 
 ## Contributions
-
+James - README file
