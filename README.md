@@ -1,7 +1,7 @@
 # Get-FIT-website-front-end
 this is the front end code for the get FIT website
+<img width="1598" height="992" alt="image" src="https://github.com/user-attachments/assets/ad07ba63-cec8-4351-a075-641b05a8ac87" />
 
-> an image/gif for how to reach the demo will go here
 
 ## Features
 + capabilities here
