@@ -23,4 +23,5 @@ To open the demo, the user should right-click "homePage.html" and open the site 
 
 ## Contributions
 Max - front end code and website
+
 James - README file
