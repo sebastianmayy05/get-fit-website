@@ -7,10 +7,10 @@ this is the front end code for the get FIT website
 + capabilities here
 
 ## Installation
-This will guide the user on what things to install and how
+The user must click on code and open in github desktop
 
 ## Usage
-This will show how to run it or import it
+Same as Installation, there is very little work required of the user.
 
 ## Contributions
 
