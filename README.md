@@ -16,12 +16,18 @@ The front end features:
 * a history system that allows users to view their previous workouts and meals
 
 ## Installation
-Installation is only required if the user uses the zip file to open the project in a different app.
-
+To install the automated test suite
+```bash
+py -m pip install pytest beautifulsoup4 playwright
+py -m playwright install chromium
+```
 ## Usage
-To open the demo, the user should right-click "homePage.html" and open the site in an integrated browser.
+**start a local web server**
+py -m http.server 5500
+**in a second terminal**
+py -m pytest tests/
 
 ## Contributions
 Sebastian - front end code and website
 
-James - README file
+James - README file, automated test suite
