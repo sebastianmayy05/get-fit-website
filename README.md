@@ -23,10 +23,13 @@ py -m playwright install chromium
 ```
 ## Usage
 **start a local web server**
+```bash
 py -m http.server 5500
+```
 **in a second terminal**
+```bash
 py -m pytest tests/
-
+```
 ## Contributions
 Sebastian - front end code and website
 
